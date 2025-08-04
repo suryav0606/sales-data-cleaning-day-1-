@@ -1,0 +1,29 @@
+
+Source of the dataset
+https://www.kaggle.com/datasets/ameenhasan/sales-forecasting-dataset/data
+
+#importing the libraries such as pandas and numpy
+import pandas as pd
+import numpy as np
+#import the dataset from the device
+df=pd.read_csv('C:/Users/Desktop/internship/Sales Dataset.csv')
+df
+#Understanding the datatype for the dataset
+df.info()
+#remove duplicates from the dataset
+df.drop_duplicates(inplace=True) 
+#remove the empty data and replace it with 0
+df.dropna(inplace=True)
+df.fillna(0, inplace=True)
+#improve the column names
+df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')
+#improve the values for the item_fat_content variable
+df['item_fat_content'] = df['item_fat_content'].replace({'low fat': 'Low Fat','LF': 'Low Fat','reg': 'Regular'})
+#improve the values for the item_weight variable
+df['item_weight'] = pd.to_numeric(df['item_weight'], errors='coerce')
+#improve the values for outlet_established_year and outlet_established_date variable
+df['outlet_establishment_year'] = pd.to_numeric(df['outlet_establishment_year'], errors='coerce')
+df['outlet_established_date'] = pd.to_datetime(df['outlet_establishment_year'], format='%Y', errors='coerce')
+#save the dataset
+df.to_csv('C:/Users/Desktop/internship/SALES/Cleaned_Sales_Dataset.csv', index=False)
+
